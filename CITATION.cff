@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this dataset in research, engineering, or AI/ML workflows, please cite it as below."
+type: dataset
+title: "POLYVALA Engineering & Specialty Plastics Grade Index (Open TDS Dataset)"
+version: "1.2"
+date-released: "2026-12-30"
+doi: "10.5281/zenodo.25660512"
+url: "https://polyvala.com/data/"
+license: CC-BY-4.0
+authors:
+  - family-names: "Chen"
+    given-names: "Bill"
+    affiliation: "Shanghai Polyvala Plastics Co., Ltd."
+    orcid: "https://orcid.org/0009-0007-4312-6681"
+keywords:
+  - polymer informatics
+  - specialty polymers
+  - technical datasheet
+  - melt flow rate
+  - pSMILES
+  - POE
+  - EVOH
+  - COC
+  - fluoropolymers
+  - engineering plastics

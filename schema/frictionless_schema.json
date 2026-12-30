@@ -1,0 +1,256 @@
+{
+  "$schema": "https://specs.frictionlessdata.io/schemas/table-schema.json",
+  "name": "polyvala-specialty-polymer-tds-v1.2",
+  "title": "POLYVALA Open Specialty Polymer TDS Dataset (v1.2)",
+  "version": "1.2",
+  "description": "Machine-readable technical datasheet (TDS) property dataset covering 515 specialty & engineering polymer grades with explicit MFR test conditions, CAS numbers, Polymer SMILES (pSMILES), and source provenance.",
+  "homepage": "https://polyvala.com/data/",
+  "license": "CC-BY-4.0",
+  "primaryKey": "record_id",
+  "missingValues": [
+    "",
+    "NA",
+    "N/A",
+    "null"
+  ],
+  "fields": [
+    {
+      "name": "record_id",
+      "type": "string",
+      "description": "Unique record identifier within the POLYVALA dataset"
+    },
+    {
+      "name": "grade",
+      "type": "string",
+      "description": "Commercial polymer grade designation"
+    },
+    {
+      "name": "polymer_family",
+      "type": "string",
+      "description": "High-level specialty polymer family (12 families)"
+    },
+    {
+      "name": "polymer_base_class",
+      "type": "string",
+      "description": "Canonical polymer base chemistry class"
+    },
+    {
+      "name": "chemistry_subtype",
+      "type": "string",
+      "description": "Detailed copolymer/functionalization chemical subtype"
+    },
+    {
+      "name": "comonomer_or_content",
+      "type": "string",
+      "description": "Comonomer type, wt%/mol% content, or reinforcement level"
+    },
+    {
+      "name": "cas_number",
+      "type": "string",
+      "description": "CAS Registry Number of base polymer chemistry"
+    },
+    {
+      "name": "repeat_unit_psmiles",
+      "type": "string",
+      "description": "Polymer SMILES (pSMILES) canonical repeat unit for ML/cheminformatics"
+    },
+    {
+      "name": "series",
+      "type": "string",
+      "description": "Manufacturer product line / trade series"
+    },
+    {
+      "name": "producer",
+      "type": "string",
+      "description": "Polymer manufacturer / resin producer"
+    },
+    {
+      "name": "origin_tier",
+      "type": "string",
+      "description": "Producer origin tier (International, China, Multi-source)"
+    },
+    {
+      "name": "verification_level",
+      "type": "string",
+      "description": "Provenance tier: TDS_Verified | Public_Spec_Verified | Catalog_Only",
+      "constraints": {
+        "enum": [
+          "TDS_Verified",
+          "Public_Spec_Verified",
+          "Catalog_Only"
+        ]
+      }
+    },
+    {
+      "name": "record_status",
+      "type": "string",
+      "description": "Commercial_Grade | Incomplete_No_Core_Props | Generic_Category_Placeholder",
+      "constraints": {
+        "enum": [
+          "Commercial_Grade",
+          "Incomplete_No_Core_Props",
+          "Generic_Category_Placeholder"
+        ]
+      }
+    },
+    {
+      "name": "completeness_score",
+      "type": "number",
+      "description": "Percentage (0-100) of 15 core technical fields populated"
+    },
+    {
+      "name": "density_g_cm3",
+      "type": "number",
+      "description": "Density / specific gravity at 23 °C (g/cm³)",
+      "constraints": {
+        "minimum": 0.8,
+        "maximum": 2.35
+      }
+    },
+    {
+      "name": "mfr_qualifier",
+      "type": "string",
+      "description": "Inequality or approximation qualifier for MFR (<, >, ~) when applicable"
+    },
+    {
+      "name": "mfr_value_num",
+      "type": "number",
+      "description": "Numeric Melt Flow Rate (MFR) or Melt Volume Rate (MVR)"
+    },
+    {
+      "name": "mfr_metric",
+      "type": "string",
+      "description": "Flow metric type: MFR (mass) or MVR (volume)"
+    },
+    {
+      "name": "mfr_unit",
+      "type": "string",
+      "description": "Flow metric unit: g/10 min or cm³/10 min"
+    },
+    {
+      "name": "mfr_condition_norm",
+      "type": "string",
+      "description": "Normalized test condition (Temperature °C / Load kg), e.g., 190 °C / 2.16 kg"
+    },
+    {
+      "name": "mfr_temp_c",
+      "type": "number",
+      "description": "MFR/MVR test temperature (°C)"
+    },
+    {
+      "name": "mfr_load_kg",
+      "type": "number",
+      "description": "MFR/MVR test load (kg)"
+    },
+    {
+      "name": "mfr_standard",
+      "type": "string",
+      "description": "Flow test standard (ASTM D1238, ISO 1133)"
+    },
+    {
+      "name": "tm_c",
+      "type": "number",
+      "description": "Melting temperature Tm by DSC (°C); blank for amorphous polymers"
+    },
+    {
+      "name": "tg_c",
+      "type": "number",
+      "description": "Glass transition temperature Tg (°C)"
+    },
+    {
+      "name": "vicat_c",
+      "type": "number",
+      "description": "Vicat softening temperature (°C)"
+    },
+    {
+      "name": "hdt_c",
+      "type": "number",
+      "description": "Heat deflection temperature HDT (°C)"
+    },
+    {
+      "name": "vicat_or_hdt",
+      "type": "string",
+      "description": "Combined thermal distortion indicator (Vicat and/or HDT)"
+    },
+    {
+      "name": "hardness_shore_a",
+      "type": "number",
+      "description": "Shore A durometer hardness (elastomers/soft grades)"
+    },
+    {
+      "name": "hardness_shore_d",
+      "type": "number",
+      "description": "Shore D durometer hardness (semi-rigid/rigid grades)"
+    },
+    {
+      "name": "hardness",
+      "type": "string",
+      "description": "Combined Shore A / Shore D hardness summary"
+    },
+    {
+      "name": "tensile_strength_mpa",
+      "type": "number",
+      "description": "Tensile strength at break or yield at 23 °C (MPa)"
+    },
+    {
+      "name": "elongation_at_break_pct",
+      "type": "number",
+      "description": "Tensile elongation / nominal strain at break at 23 °C (%)"
+    },
+    {
+      "name": "flexural_modulus_mpa",
+      "type": "number",
+      "description": "Flexural modulus at 23 °C (MPa)"
+    },
+    {
+      "name": "otr_barrier",
+      "type": "string",
+      "description": "Oxygen transmission rate (EVOH barrier grades)"
+    },
+    {
+      "name": "application",
+      "type": "string",
+      "description": "Primary industrial applications"
+    },
+    {
+      "name": "processing_method",
+      "type": "string",
+      "description": "Recommended polymer processing method(s)"
+    },
+    {
+      "name": "value_type",
+      "type": "string",
+      "description": "Typical / Nominal value classification"
+    },
+    {
+      "name": "source_type",
+      "type": "string",
+      "description": "Data source category"
+    },
+    {
+      "name": "tds_source_file",
+      "type": "string",
+      "description": "Archived official TDS filename or verified source identifier"
+    },
+    {
+      "name": "tds_revision_date",
+      "type": "string",
+      "description": "Manufacturer TDS revision or effective date (YYYY-MM or YYYY-MM-DD)"
+    },
+    {
+      "name": "source_reference",
+      "type": "string",
+      "description": "Human-readable provenance citation"
+    },
+    {
+      "name": "product_page_url",
+      "type": "string",
+      "description": "POLYVALA product page or official manufacturer product-line URL"
+    },
+    {
+      "name": "last_verified_date",
+      "type": "string",
+      "description": "Last verification audit date (YYYY-MM-DD)"
+    }
+  ]
+}
